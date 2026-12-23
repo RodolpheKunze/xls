@@ -1,19 +1,23 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ExcelExportService } from '../excel-export.service';
 
 @Component({
     selector: 'app-excel-button',
-    imports: [CommonModule],
+    imports: [],
     template: `
-    <button 
+    <button
       class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 disabled:bg-gray-400"
       [disabled]="isExporting"
       (click)="exportToExcel()">
-      <span *ngIf="!isExporting">Export to Excel</span>
-      <span *ngIf="isExporting">Exporting...</span>
+      @if (!isExporting) {
+        <span>Export to Excel</span>
+      }
+      @if (isExporting) {
+        <span>Exporting...</span>
+      }
     </button>
-  `
+    `
 })
 export class ExcelButtonComponent {
   isExporting = false;
