@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import ExcelJS from 'exceljs';
-import { saveAs } from 'file-saver';
+import type { Worksheet } from 'exceljs';
 
 @Injectable({
   providedIn: 'root'
@@ -9,6 +8,12 @@ export class ExcelExportService {
   constructor() {}
 
   async exportToExcel(data: any[], fileName: string) {
+    // Load the (large) Excel libraries on demand to keep the initial bundle small
+    const [{ default: ExcelJS }, { saveAs }] = await Promise.all([
+      import('exceljs'),
+      import('file-saver')
+    ]);
+
     // Create a new workbook and worksheet
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet('Data');
@@ -125,7 +130,7 @@ export class ExcelExportService {
     return false;
   }
 
-  private addTotalsRow(worksheet: ExcelJS.Worksheet, headers: string[], data: any[]) {
+  private addTotalsRow(worksheet: Worksheet, headers: string[], data: any[]) {
     const numericColumns = headers.filter(header => 
       data.some(row => this.isNumberValue(row[header]))
     );
