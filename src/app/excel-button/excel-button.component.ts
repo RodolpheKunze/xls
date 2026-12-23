@@ -3,10 +3,9 @@ import { CommonModule } from '@angular/common';
 import { ExcelExportService } from '../excel-export.service';
 
 @Component({
-  selector: 'app-excel-button',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-excel-button',
+    imports: [CommonModule],
+    template: `
     <button 
       class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 disabled:bg-gray-400"
       [disabled]="isExporting"

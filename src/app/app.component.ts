@@ -1,9 +1,8 @@
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, ExcelButtonComponent],
-  template: `
+    selector: 'app-root',
+    imports: [CommonModule, ExcelButtonComponent],
+    template: `
     <div class="container mx-auto p-4">
       <h1 class="text-2xl font-bold mb-4">XLS Export Demo</h1>
       <app-excel-button></app-excel-button>
